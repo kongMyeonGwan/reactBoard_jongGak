@@ -6,6 +6,7 @@
  */
 
 import Layout from "../components/Layout";
+import { useNavigate } from "react-router-dom";
 
 function BoardListPage() {
   /*
@@ -14,38 +15,40 @@ function BoardListPage() {
         아직 서버나 localStorage에서 가져오는 데이터가 아닙니다.
         BoardListPage 안에서 직접 만든 테스트 데이터입니다.
     */
+  const savedPosts = localStorage.getItem("posts");
+  const posts = savedPosts ? JSON.parse(savedPosts) : [];
+  // const posts = [
+  //   {
+  //     id: 1,
+  //     title: "첫번째 게시글 입니다.",
+  //     writer: "관리자",
+  //     createdAt: "2026-07-16",
+  //     viewCount: 10,
+  //   },
+  //   {
+  //     id: 2,
+  //     title: "두번째 게시글 입니다.",
+  //     writer: "관리자",
+  //     createdAt: "2026-07-15",
+  //     viewCount: 99,
+  //   },
+  //   {
+  //     id: 3,
+  //     title: "세번째 게시글 입니다.",
+  //     writer: "관리자",
+  //     createdAt: "2026-07-16",
+  //     viewCount: 13,
+  //   },
+  // ];
+  const navigate = useNavigate();
 
-  const post = {
-    id: 1,
-    title: "첫번째 게시글입니다",
-    writer: "관리자",
-    createdAt: "2026-07-16",
-    viewCount: 0,
+  const handleWriteClick = () => {
+    navigate("/boards/write");
   };
 
-  const posts = [
-    {
-      id: 1,
-      title: "첫번째 게시글 입니다.",
-      writer: "관리자",
-      createdAt: "2026-07-16",
-      viewCount: 10,
-    },
-    {
-      id: 2,
-      title: "두번째 게시글 입니다.",
-      writer: "관리자",
-      createdAt: "2026-07-15",
-      viewCount: 99,
-    },
-    {
-      id: 3,
-      title: "세번째 게시글 입니다.",
-      writer: "관리자",
-      createdAt: "2026-07-16",
-      viewCount: 13,
-    },
-  ];
+  const handleDetailClick = (id) => {
+    navigate(`/boards/${id}`);
+  };
 
   return (
     <Layout>
@@ -57,7 +60,9 @@ function BoardListPage() {
         {/* type="button"을 작성하면 이 버튼이 form을 전송하는 버튼이 아니라
       일반 버튼이라는 뜻입니다
       아직 클릭 기능은  연결하지 않습니다 */}
-        <button type="button">글쓰기</button>
+        <button type="button" onClick={handleWriteClick}>
+          글쓰기
+        </button>
       </section>
       {/* 게시글 목록을 표시할 영역입니다.
       
@@ -78,7 +83,7 @@ function BoardListPage() {
           </thead>
           {/* tbody는 실제 게시글 데이터가 들어가는 영역입니다.
             아직 데이터가 없으므로
-            "등록된 게시글이 없습니다." 라는 무장만 출력합니다.
+            "posts 배열의 게시글을 map으로 반복하여 표에 출력합니다.
           */}
           <tbody>
             {/* colspan은 여러 칸을 하나로 합치는 HTML 속성입니다 
@@ -94,7 +99,17 @@ function BoardListPage() {
               return (
                 <tr key={post.id}>
                   <td>{post.id}</td>
-                  <td>{post.title}</td>
+                  {/* <td>{post.title}</td> */}
+                  <td>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleDetailClick(post.id);
+                      }}
+                    >
+                      {post.title}
+                    </button>
+                  </td>
                   <td>{post.writer}</td>
                   <td>{post.createdAt}</td>
                   <td>{post.viewCount}</td>

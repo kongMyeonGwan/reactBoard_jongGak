@@ -1,9 +1,12 @@
 // 주소별 화면을 연결하기 위해 Router와Routes를 가져옵니다.
-import { Route, Router, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import "./App.css";
 
 // 조금 전에 만든 게시글 목록 페이지를 가져옵니다
 import BoardListPage from "./pages/BoardListPage";
+import BoardWritePage from "./pages/BoardWritePage";
+import BoardDetailPage from "./pages/BoardDetailPage";
+
 function App() {
   return (
     <Routes>
@@ -16,8 +19,11 @@ function App() {
     return "boardList";
     }
     */}
-
+      <Route path="/" element={<Navigate to="/boards" replace />} />
       <Route path="/boards" element={<BoardListPage />} />
+      <Route path="/boards/write" element={<BoardWritePage />} />
+      <Route path="/boards/:id" element={<BoardDetailPage />} />
+      <Route path="*" element={<Navigate to="/boards" replace />} />
     </Routes>
   );
 }
