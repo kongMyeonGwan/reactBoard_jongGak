@@ -6,6 +6,7 @@ import "./App.css";
 import BoardListPage from "./pages/BoardListPage";
 import BoardWritePage from "./pages/BoardWritePage";
 import BoardDetailPage from "./pages/BoardDetailPage";
+import BoardEditPage from "./pages/BoardEditPage";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
       <Route path="/boards" element={<BoardListPage />} />
       <Route path="/boards/write" element={<BoardWritePage />} />
       <Route path="/boards/:id" element={<BoardDetailPage />} />
+      <Route path="/boards/:id/edit" element={<BoardEditPage />} />
       <Route path="*" element={<Navigate to="/boards" replace />} />
     </Routes>
   );

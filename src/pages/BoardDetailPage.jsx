@@ -1,18 +1,48 @@
 import { useParams, useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
+import { useEffect, useRef, useState } from "react";
 
 const BoardDetailPage = () => {
   const { id } = useParams();
   const targetId = Number(id);
+  const increasedPostIdRef = useRef(null);
   const savedPosts = localStorage.getItem("posts");
   const posts = savedPosts ? JSON.parse(savedPosts) : [];
   const navigate = useNavigate();
   const post = posts.find((post) => {
     return post.id === targetId;
   });
+  const [viewCount, setViewCount] = useState(post?.viewCount ?? 0);
+
+  useEffect(() => {
+    console.log(`상세페이지 진입: ${targetId}`);
+    if (increasedPostIdRef.current === targetId) {
+      return;
+    }
+
+    increasedPostIdRef.current = targetId;
+
+    const updatedPosts = posts.map((post) => {
+      if (post.id === targetId) {
+        return {
+          ...post,
+          viewCount: (post.viewCount ?? 0) + 1,
+        };
+      }
+      return post;
+    });
+
+    localStorage.setItem("posts", JSON.stringify(updatedPosts));
+    console.log("조회수 증가 전:", posts);
+    console.log("조회수 증가 전:", updatedPosts);
+  }, [targetId]);
 
   const handleListClick = () => {
     navigate("/boards");
+  };
+
+  const handleEditClick = () => {
+    navigate(`/boards/${targetId}/edit`);
   };
 
   console.log(`id확인 ${id}`);
@@ -51,7 +81,7 @@ const BoardDetailPage = () => {
             <p>번호:{post.id}</p>
             <p>제목:{post.title}</p>
             <p>작성자:{post.write}</p>
-            <p>작성일:{post.createAt}</p>
+            <p>작성일:{post.createddAt}</p>
             <p>조회수:{post.viewCount}</p>
             <p>내용:{post.content}</p>
           </>
@@ -65,6 +95,9 @@ const BoardDetailPage = () => {
           }}
         >
           목록
+        </button>
+        <button type="button" onClick={handleEditClick}>
+          수정
         </button>
         <button
           type="button"
